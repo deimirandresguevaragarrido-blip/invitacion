@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🎉 Invitación - Martha 60 Años</title>
+  <style>
+    :root {
+      --rosado: #ffb6c1;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0d0d0d;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .card {
+      background-color: #111;
+      border: 2px solid var(--rosado);
+      border-radius: 20px;
+      padding: 20px 30px;
+      text-align: center;
+      box-shadow: 0 0 15px var(--rosado);
+      max-width: 420px;
+      width: 90%;
+      animation: pulse 3s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px var(--rosado); }
+      50% { box-shadow: 0 0 25px #ff9fb7; }
+      100% { box-shadow: 0 0 10px var(--rosado); }
+    }
+
+    .photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--rosado);
+      box-shadow: 0 0 15px var(--rosado);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: var(--rosado);
+      font-size: 1.8em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      margin: 10px 5px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .yes {
+      background-color: var(--rosado);
+      color: #111;
+    }
+
+    .no {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 1em;
+      min-height: 1.2em;
+      transition: opacity 0.3s ease;
+    }
+
+    .creditos {
+      position: fixed;
+      bottom: 10px;
+      right: 15px;
+      color: var(--rosado);
+      font-size: 0.9em;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 15px;
+        border-width: 1.5px;
+      }
+      .photo {
+        width: 110px;
+        height: 110px;
+      }
+      h1 {
+        font-size: 1.5em;
+      }
+      button {
+        font-size: 0.9em;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="tarjeta">
+    <img src="foto.png" alt="Foto de Martha" class="photo" />
+    <h1>🎂 ¡Estás Invitado!</h1>
+    <p>Con mucha alegría te invito a celebrar mis <strong>60 años</strong> de vida.</p>
+    <p>📅 <strong>Fecha:</strong> 20 de octubre de 2025<br>
+       🕖 <strong>Hora:</strong> 7:00 PM<br>
+       📍 <strong>Lugar:</strong> Mi residencia</p>
+    <p>“Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.”<br>
+      <em>— Salmo 118:24</em></p>
+    <p>¿Puedes acompañarme?</p>
+
+    <button class="yes" onclick="asistira()">✔️ Asistiré</button>
+    <button class="no" onclick="noAsistira()">❌ No podré asistir</button>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <p class="creditos">Créditos: Deimir 💫</p>
+
+  <script>
+    function asistira() {
+      const mensaje = document.getElementById('mensaje');
+      mensaje.style.opacity = '0';
+      setTimeout(() => {
+        mensaje.innerHTML = "🎉 ¡No faltes, será un día especial! 💖";
+        mensaje.style.opacity = '1';
+      }, 200);
+    }
+
+    function noAsistira() {
+      const mensaje = document.getElementById('mensaje');
+      mensaje.style.opacity = '0';
+      setTimeout(() => {
+        mensaje.innerHTML = "😅 Creo que te equivocaste de botón...";
+        mensaje.style.opacity = '1';
+      }, 200);
+      setTimeout(() => {
+        mensaje.style.opacity = '0';
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
